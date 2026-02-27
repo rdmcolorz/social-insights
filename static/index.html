@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Insights</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+<header>
+  <h1>Social Insights</h1>
+  <div class="header-actions">
+    <span class="last-run" id="last-run">Last run: —</span>
+    <button id="btn-collect" onclick="triggerCollection()">Run Collection</button>
+    <button id="btn-brief" class="secondary" onclick="triggerBriefGeneration()">Generate Brief</button>
+  </div>
+</header>
+
+<!-- Stats row -->
+<div class="stats-row" id="stats-row">
+  <div class="stat-card"><p class="stat-value" id="stat-posts">—</p><p class="stat-label">Total Posts</p></div>
+  <div class="stat-card"><p class="stat-value" id="stat-groups">—</p><p class="stat-label">Signal Groups</p></div>
+  <div class="stat-card"><p class="stat-value" id="stat-briefs">—</p><p class="stat-label">Briefs Generated</p></div>
+  <div class="stat-card"><p class="stat-value" id="stat-sources">—</p><p class="stat-label">Active Sources</p></div>
+</div>
+
+<!-- Signal distribution chart -->
+<div class="section-header">
+  <h2>Signal Distribution</h2>
+  <label>
+    <select id="category-filter" onchange="loadInsights()">
+      <option value="">All Categories</option>
+      <option value="pain_point">Pain Points</option>
+      <option value="feature_request">Feature Requests</option>
+      <option value="competitor_mention">Competitor Mentions</option>
+      <option value="general_trend">General Trends</option>
+      <option value="other">Other</option>
+    </select>
+  </label>
+</div>
+<div class="chart-container">
+  <canvas id="dist-chart"></canvas>
+</div>
+
+<!-- Top Insights -->
+<div class="section-header"><h2>Top Insights</h2></div>
+<div id="insights-container">
+  <p class="empty-state">Loading insights…</p>
+</div>
+
+<!-- Recent Briefs -->
+<div class="section-header"><h2>Recent Briefs</h2></div>
+<div class="brief-list" id="briefs-container">
+  <p class="empty-state">No briefs yet.</p>
+</div>
+
+<!-- Collection Log -->
+<details>
+  <summary>Collection Log</summary>
+  <div id="collections-container" style="margin-top:1rem;">
+    <p class="empty-state">No collection runs yet.</p>
+  </div>
+</details>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

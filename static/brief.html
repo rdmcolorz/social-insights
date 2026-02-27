@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feature Brief — Social Insights</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<div class="brief-content">
+  <a href="/" class="back-link">← Back to Dashboard</a>
+  <div id="brief-body">
+    <p class="empty-state"><span class="spinner"></span> Loading brief…</p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  if (!id) {
+    document.getElementById('brief-body').innerHTML = '<p>No brief ID provided.</p>';
+  } else {
+    fetch(`/api/briefs/${id}`)
+      .then(r => r.json())
+      .then(brief => {
+        const meta = `<p class="meta">Generated ${new Date(brief.generated_at).toLocaleString()} &middot; ${brief.ai_provider} / ${brief.ai_model}</p>`;
+        const statusBadge = brief.status !== 'complete'
+          ? `<span class="badge badge-${brief.status}">${brief.status}</span>`
+          : '';
+        const content = brief.summary_md
+          ? marked.parse(brief.summary_md)
+          : '<p class="empty-state">Brief content not yet available.</p>';
+        document.getElementById('brief-body').innerHTML = meta + statusBadge + content;
+        document.title = brief.title + ' — Social Insights';
+      })
+      .catch(err => {
+        document.getElementById('brief-body').innerHTML = `<p>Error loading brief: ${err}</p>`;
+      });
+  }
+</script>
+</body>
+</html>
